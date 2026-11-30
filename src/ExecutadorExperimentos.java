@@ -2,7 +2,7 @@ import java.util.Random;
 
 public class ExecutadorExperimentos {
 
-    private static final int CAPACIDADE_HASH = 5000;
+    public static final int CAPACIDADE_HASH = 5000;
 
     public static int[] gerarChaves(int quantidadeRegistros) {
         Random random = new Random(12345L);   // semente fixa: reproduzível
