@@ -42,7 +42,7 @@ public class ExecutadorExperimentos {
                 nome, chaves.length, (double) total / chaves.length, maximo);
     }
 
-    private static void executarExperimento(int n){
+    private static void executarExperimentoBuscas(int n) {
         System.out.println("\n=== " + n + " registros ===");
         Registro[] dados = GeradorDados.gerarAleatorio(n);
 
@@ -65,12 +65,54 @@ public class ExecutadorExperimentos {
     }
 
     public static void experimento1() {
-        executarExperimento(10000);
+        executarExperimentoBuscas(10000);
     }
 
-    public static void experimento4(){
-        executarExperimento(1000);
-        executarExperimento(5000);
-        executarExperimento(10000);
+    private static boolean estaEmOrdemCrescente(Registro[] resultado) {
+        for (int i = 1; i < resultado.length; i++) {
+            if (resultado[i - 1].getId() > resultado[i].getId()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static void executarConsulta(String nome, EstruturaIndexada estrutura, int min, int max) {
+        estrutura.resetarContadores();      // zera antes de cada execução
+        Registro[] resultado = estrutura.consultarIntervalo(min, max);
+
+        System.out.printf("%-9s | %21d | %11d | %-14s%n",
+                nome,
+                resultado.length,
+                estrutura.getInspecoesUltimaConsulta(),
+                estaEmOrdemCrescente(resultado) ? "Sim" : "Não");
+    }
+
+    public static void experimento3() {
+        int n = 10000;
+        int min = 4000;
+        int max = 6000;
+
+        Registro[] dados = GeradorDados.gerarAleatorio(n);
+
+        TabelaHash hash = new TabelaHash(CAPACIDADE_HASH);
+        BST bst = new BST();
+        AVL avl = new AVL();
+        for (Registro r : dados) { hash.inserir(r); bst.inserir(r); avl.inserir(r); }
+
+        System.out.println("\n=== Consulta por intervalo [" + min + ", " + max + "] com " + n + " registros ===");
+        System.out.printf("%-9s | %21s | %11s | %-14s%n", "Estrutura", "Registros Encontrados", "Inspeções", "IDs ordenados?");
+        executarConsulta("Hash", hash, min, max);
+        executarConsulta("BST", bst, min, max);
+        executarConsulta("AVL", avl, min, max);
+
+        System.out.println("Hash: percorre todos os buckets e todos os nós da cadeia, sem poda.");
+        System.out.println("BST/AVL: descem só pelos ramos que podem conter ids do intervalo.");
+    }
+
+    public static void experimento4() {
+        executarExperimentoBuscas(1000);
+        executarExperimentoBuscas(5000);
+        executarExperimentoBuscas(10000);
     }
 }
