@@ -42,8 +42,8 @@ public class ExecutadorExperimentos {
                 nome, chaves.length, (double) total / chaves.length, maximo);
     }
 
-    public static void experimento1() {
-        int n = 10000;
+    private static void executarExperimento(int n){
+        System.out.println("\n=== " + n + " registros ===");
         Registro[] dados = GeradorDados.gerarAleatorio(n);
 
         TabelaHash hash = new TabelaHash(CAPACIDADE_HASH);
@@ -62,5 +62,15 @@ public class ExecutadorExperimentos {
         System.out.printf("Hash: Colisões = %d, Fator de carga = %.2f, Capacidade = %d%n",
                 colisoes, hash.getFatorCarga(), hash.getCapacidade());
         System.out.println("Altura BST: " + bst.altura() + " | Altura AVL: " + avl.altura());
+    }
+
+    public static void experimento1() {
+        executarExperimento(10000);
+    }
+
+    public static void experimento4(){
+        executarExperimento(1000);
+        executarExperimento(5000);
+        executarExperimento(10000);
     }
 }
