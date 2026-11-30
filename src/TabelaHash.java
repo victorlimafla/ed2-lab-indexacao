@@ -10,7 +10,7 @@ public class TabelaHash implements EstruturaIndexada {
     private final ListaEncadeada[] tabela;
 
     public TabelaHash(int capacidade){
-        if (capacidade <= 0) throw new IllegalArgumentException("capacidade deve ser positiva");
+        if (capacidade <= 0) throw new IllegalArgumentException("A capacidade deve ser positiva");
         this.capacidade = capacidade;
         this.colisoes = 0;
         tabela = new ListaEncadeada[capacidade];
