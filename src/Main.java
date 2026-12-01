@@ -183,7 +183,7 @@ public class Main {
         System.out.println("4 - Experimento 4 (crescimento da entrada)");
         switch (lerEntrada()) {
             case 1 -> ExecutadorExperimentos.experimento1();
-            case 2 -> System.out.println("Experimento 2 ainda não disponível.");
+            case 2 -> ExecutadorExperimentos.experimento2();
             case 3 -> ExecutadorExperimentos.experimento3();
             case 4 -> ExecutadorExperimentos.experimento4();
             default -> System.out.println("Opção inválida.");
