@@ -68,6 +68,34 @@ public class ExecutadorExperimentos {
         executarExperimentoBuscas(10000);
     }
 
+    private static void executarExperimentoInsercoes(String ordem, Registro[] dados) {
+        // Cada ordem parte de árvores vazias, com os contadores zerados.
+        BST bst = new BST();
+        AVL avl = new AVL();
+        for (Registro registro : dados) {
+            bst.inserir(registro);
+            avl.inserir(registro);
+        }
+
+        System.out.printf("%-11s | %-9s | %9d | %6d | %14d | %8s%n",
+                ordem, "BST", bst.tamanho(), bst.altura(), bst.getInspecoesInsercao(), "—");
+        System.out.printf("%-11s | %-9s | %9d | %6d | %14d | %8d%n",
+                ordem, "AVL", avl.tamanho(), avl.altura(), avl.getInspecoesInsercao(), avl.getRotacoes());
+    }
+
+    public static void experimento2() {
+        int n = 1000;
+        System.out.println("\n=== Efeito da ordem de inserção com " + n + " registros ===");
+        System.out.printf("%-11s | %-9s | %9s | %6s | %14s | %8s%n",
+                "Ordem", "Estrutura", "Registros", "Altura", "Nós visitados", "Rotações");
+        executarExperimentoInsercoes("Aleatória", GeradorDados.gerarAleatorio(n));
+        executarExperimentoInsercoes("Crescente", GeradorDados.gerarCrescente(n));
+        executarExperimentoInsercoes("Decrescente", GeradorDados.gerarDecrescente(n));
+        System.out.println("Altura em arestas: folha = 0; árvore vazia = -1.");
+        System.out.println("Nós visitados: total de nós existentes examinados durante as inserções.");
+        System.out.println("AVL: cada rotação simples conta 1; uma rotação dupla conta 2. BST não realiza rotações.");
+    }
+
     private static boolean estaEmOrdemCrescente(Registro[] resultado) {
         for (int i = 1; i < resultado.length; i++) {
             if (resultado[i - 1].getId() > resultado[i].getId()) {
